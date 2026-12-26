@@ -376,8 +376,7 @@ void Skin::BSLightingShader_SetupGeometry(RE::BSRenderPass* a_pass)
 	PerGeometryData data{};
 	data.profile = MakeData(Resolve({}, settings.DefaultProfile), false);
 	data.profile.skinParams.w = 0;
-	const bool nativeOverlay = a_pass && SkinSurfaces::IsRaceMenuOverlay(a_pass->geometry, a_pass->shaderProperty);
-	if (nativeOverlay) {
+	if (a_pass && SkinSurfaces::IsRaceMenuOverlay(a_pass->geometry, a_pass->shaderProperty)) {
 		// Modify the existing draw only. Never send the overlay geometry through the skin paint stack.
 		if (!playerLayers.empty() && SkinSurfaces::Belongs(a_pass->geometry, RE::PlayerCharacter::GetSingleton())) {
 			const auto found = playerLayers.find(a_pass->geometry->name.c_str());
@@ -393,8 +392,7 @@ void Skin::BSLightingShader_SetupGeometry(RE::BSRenderPass* a_pass)
 				data.layerTint = { layer.color[0], layer.color[1], layer.color[2], layer.opacity };
 			}
 		}
-	}
-	if (!data.playerLayer && a_pass && a_pass->geometry && a_pass->shaderProperty) {
+	} else if (a_pass && a_pass->geometry && a_pass->shaderProperty) {
 		// GetWetness walks the parent chain to find the actor; skip statics, which are never skinned.
 		if (a_pass->shaderProperty->flags.any(RE::BSShaderProperty::EShaderPropertyFlag::kSkinned))
 			data.skinPerGeometry = GetWetness(a_pass->geometry);
@@ -404,10 +402,10 @@ void Skin::BSLightingShader_SetupGeometry(RE::BSRenderPass* a_pass)
 			data.profile.skinDetailParams.w = 0;
 			if (entry.ready && entry.revision == revision && entry.characterRevision == characterRevision) {
 				data.profile = MakeData(entry.effective, entry.head);
-				if (!nativeOverlay && entry.head && entry.target == "player" && faceTints.views[2] &&
+				if (entry.head && entry.target == "player" && faceTints.views[2] &&
 					entry.materialPointer->GetFeature() == RE::BSShaderMaterial::Feature::kFaceGen)
 					data.playerLayer = faceTints.recolored ? 3 : 2;
-				if (!nativeOverlay && entry.overlays) {
+				if (entry.overlays) {
 					const auto& result = *entry.overlays;
 					if (result.textures[0] || !result.diagnostic.empty())
 						entry.previousPaint = {};
