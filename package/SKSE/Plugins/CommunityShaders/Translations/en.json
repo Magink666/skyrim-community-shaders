@@ -4174,6 +4174,7 @@
     "feature.skin.clear_layer": "Clear layer",
     "feature.skin.clear_layer_message": "Remove every value {layer} sets for this texture? Nothing is written until you save.",
     "feature.skin.clear_layer_tooltip": "Remove every value this layer sets. Save to make it permanent.",
+    "feature.skin.clear_player_texture_tooltip": "Remove changes to this texture. Keep player layer overrides. Save to make it permanent.",
     "feature.skin.click_to_edit_normal": "Click to edit the overriding normal texture.",
     "feature.skin.click_to_view_diffuse": "Click to inspect the diffuse texture.",
     "feature.skin.common_parameters": "Common skin parameters",

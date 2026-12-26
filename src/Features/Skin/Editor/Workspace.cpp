@@ -303,12 +303,13 @@ void Skin::RevertLayer()
 		editor.material = editor.materialBaseline;
 	else if (editor.layer == Layer::CharacterAll)
 		editor.character.all = editor.characterBaseline.all;
-	else if (const auto saved = editor.characterBaseline.materials.find(editor.key); saved != editor.characterBaseline.materials.end())
-		editor.character.materials[editor.key] = saved->second;
-	else
-		editor.character.materials.erase(editor.key);
-	if (editor.layer == Layer::CharacterMaterial && editor.section == 6)
+	else {
+		if (const auto saved = editor.characterBaseline.materials.find(editor.key); saved != editor.characterBaseline.materials.end())
+			editor.character.materials[editor.key] = saved->second;
+		else
+			editor.character.materials.erase(editor.key);
 		editor.character.playerLayers = editor.characterBaseline.playerLayers;
+	}
 	Invalidate();
 }
 
